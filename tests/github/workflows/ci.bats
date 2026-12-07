@@ -8,6 +8,6 @@ setup() {
 @test "ci.yml pins every uses reference to a full 40-character commit SHA" {
     run grep -E '^\s*(-\s*)?uses:' .github/workflows/ci.yml
     assert_success
-    run grep -vE "^\s*(-\s*)?uses:\s*[\"']?\S+@[0-9a-f]{40}[\"']?\s*(#.*)?$" <<<"$output"
+    run grep -vE "^\s*(-\s*)?uses:\s*([\"']\S+@[0-9a-f]{40}[\"']\s*(#.*)?|\S+@[0-9a-f]{40}(\s+#.*)?)$" <<<"$output"
     assert_failure
 }
