@@ -14,5 +14,5 @@ setup() {
     run grep -vE "^\s*(-\s*)?[\"']?uses[\"']?:\s*([\"'][^[:space:]#\"']+@[0-9a-f]{40}[\"'](\s+#.*)?\s*|[^[:space:]#\"']+@[0-9a-f]{40}(\s+#.*)?\s*)$" <<<"$output"
     unpinned=$output
     run grep -vE '^\s*$|^\s*(-\s*)?uses:\s*pr0d1r2/set-and-setting/\.github/workflows/[A-Za-z0-9_.-]+\.yml@standard-current\s*$' <<<"$unpinned"
-    assert_failure
+    assert_failure 1
 }
